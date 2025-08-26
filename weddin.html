@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的婚礼邀请</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义颜色和字体
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e8c3b9',
+                        secondary: '#8a7968',
+                        accent: '#d1b0a8',
+                        light: '#f9f4f1',
+                        dark: '#4a4139'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light text-dark overflow-x-hidden">
+    <!-- 顶部封面 -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1068/1920/1080" alt="婚礼背景图" class="w-full h-full object-cover opacity-70">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/30 to-dark/50"></div>
+        </div>
+        
+        <!-- 封面内容 -->
+        <div class="relative z-10 text-center px-4">
+            <div class="animate-fade-in opacity-0" style="animation: fadeIn 1.5s ease forwards;">
+                <h1 class="font-serif text-[clamp(2.5rem,8vw,5rem)] font-bold text-white mb-4 tracking-wider text-shadow">
+                    我们结婚了
+                </h1>
+                <div class="w-24 h-1 bg-primary mx-auto my-6"></div>
+                <p class="font-sans text-[clamp(1rem,3vw,1.5rem)] text-white/90 max-w-lg mx-auto">
+                    诚邀您见证我们的幸福时刻
+                </p>
+                <div class="mt-10">
+                    <a href="#details" class="inline-block animate-bounce">
+                        <i class="fa fa-angle-down text-white text-3xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 新人信息 -->
+    <section id="couple" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-[clamp(1.8rem,5vw,3rem)] font-semibold text-dark mb-4">新人信息</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <div class="text-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-primary/30 mb-6 mx-auto">
+                        <img src="https://picsum.photos/id/1012/400/400" alt="新郎照片" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-medium text-dark">王子轩</h3>
+                    <p class="text-secondary mt-2">新郎</p>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="relative w-20 h-20">
+                        <div class="absolute inset-0 rounded-full bg-primary/20 flex items-center justify-center">
+                            <i class="fa fa-heart text-primary text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-primary/30 mb-6 mx-auto">
+                        <img src="https://picsum.photos/id/1027/400/400" alt="新娘照片" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-medium text-dark">林晓冉</h3>
+                    <p class="text-secondary mt-2">新娘</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 婚礼详情 -->
+    <section id="details" class="py-20 px-4 bg-light relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-[clamp(1.8rem,5vw,3rem)] font-semibold text-dark mb-4">婚礼详情</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 max-w-4xl mx-auto transform transition-all duration-500 hover:shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="flex items-start">
+                        <div class="mr-5 text-primary text-3xl mt-1">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold mb-2">婚礼日期</h3>
+                            <p class="text-dark/80">2025年10月1日</p>
+                            <p class="text-secondary mt-1">星期三 上午10:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-5 text-primary text-3xl mt-1">
+                            <i class="fa fa-map-marker"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold mb-2">婚礼地点</h3>
+                            <p class="text-dark/80">海景国际大酒店</p>
+                            <p class="text-secondary mt-1">滨海市海湾区海滨大道128号</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-5 text-primary text-3xl mt-1">
+                            <i class="fa fa-clock-o"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold mb-2">流程安排</h3>
+                            <p class="text-dark/80">10:00 签到入场</p>
+                            <p class="text-secondary mt-1">11:00 仪式开始</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-5 text-primary text-3xl mt-1">
+                            <i class="fa fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold mb-2">联系我们</h3>
+                            <p class="text-dark/80">王子轩: 138-XXXX-XXXX</p>
+                            <p class="text-secondary mt-1">林晓冉: 139-XXXX-XXXX</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <a href="https://maps.baidu.com/search/海景国际大酒店" target="_blank" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                        <i class="fa fa-map mr-2"></i>导航至婚礼地点
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 装饰元素 -->
+        <div class="absolute top-20 left-10 w-20 h-20 border border-primary/20 rounded-full"></div>
+        <div class="absolute bottom-40 right-20 w-32 h-32 border border-primary/20 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/4 w-10 h-10 bg-primary/10 rounded-full"></div>
+    </section>
+
+    <!-- 爱情故事 -->
+    <section id="story" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-[clamp(1.8rem,5vw,3rem)] font-semibold text-dark mb-4">我们的故事</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/1059/600/800" alt="情侣照片" class="w-full h-auto rounded-lg shadow-lg">
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-lg -z-10"></div>
+                        <div class="absolute -top-6 -left-6 w-32 h-32 border-2 border-primary/30 rounded-lg -z-10"></div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <p class="text-lg text-dark/80 leading-relaxed mb-6">
+                        2020年的那个夏天，我们在一次朋友聚会上相遇。最初只是点头之交，却没想到缘分就这样悄然开始。
+                    </p>
+                    <p class="text-lg text-dark/80 leading-relaxed mb-6">
+                        从第一次笨拙的约会，到后来一起经历生活的点点滴滴，我们慢慢发现，原来最好的爱情就是：
+                        你在闹，他在笑，平淡的日子也能过成诗。
+                    </p>
+                    <p class="text-lg text-dark/80 leading-relaxed">
+                        经过三年的相伴，我们决定将这份幸福延续下去。2025年10月1日，我们想邀请生命中最重要的你们，
+                        一起来见证这个特别的时刻，分享我们的喜悦。
+                    </p>
+                    
+                    <div class="mt-10">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-1 bg-primary"></div>
+                            <p class="font-serif text-xl text-primary">往后余生，请多指教</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片墙 -->
+    <section id="gallery" class="py-20 px-4 bg-light">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-[clamp(1.8rem,5vw,3rem)] font-semibold text-dark mb-4">幸福瞬间</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://picsum.photos/id/1035/300/300" alt="情侣照片1" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://picsum.photos/id/1040/300/300" alt="情侣照片2" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://picsum.photos/id/1062/300/300" alt="情侣照片3" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://picsum.photos/id/177/300/300" alt="情侣照片4" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 宾客回执 -->
+    <section id="rsvp" class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-[clamp(1.8rem,5vw,3rem)] font-semibold text-dark mb-4">敬请回复</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-dark/70 max-w-2xl mx-auto">
+                    请于9月15日前告知是否出席，以便我们更好地安排席位，感谢您的配合
+                </p>
+            </div>
+            
+            <div class="bg-light rounded-2xl p-8 shadow-lg">
+                <form id="rsvpForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-dark font-medium mb-2">您的姓名</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-dark font-medium mb-2">联系电话</label>
+                            <input type="tel" id="phone" name="phone" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-dark font-medium mb-3">是否出席</label>
+                        <div class="flex space-x-6">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="attendance" value="attend" required class="w-5 h-5 text-primary">
+                                <span class="ml-2">能够出席</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="attendance" value="absent" class="w-5 h-5 text-primary">
+                                <span class="ml-2">无法出席</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="guestCountContainer" class="hidden">
+                        <label for="guestCount" class="block text-dark font-medium mb-2">出席人数</label>
+                        <select id="guestCount" name="guestCount"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                            <option value="1">1人</option>
+                            <option value="2">2人</option>
+                            <option value="3">3人</option>
+                            <option value="4">4人</option>
+                            <option value="other">其他人数</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-dark font-medium mb-2">祝福语（可选）</label>
+                        <textarea id="message" name="message" rows="4"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                            placeholder="请留下您的祝福..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                            提交回复
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-10 px-4 bg-dark text-white text-center">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-serif text-xl mb-4">王子轩 & 林晓冉</p>
+            <p class="text-white/70 mb-6">2025年10月1日 · 海景国际大酒店</p>
+            <p class="text-white/50 text-sm">期待您的到来，与我们共同见证幸福时刻</p>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+        <i class="fa fa-angle-up text-xl"></i>
+    </button>
+
+    <!-- 成功提交弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-dark/50 flex items-center justify-center z-50 opacity-0 invisible transition-all duration-300">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 transform scale-95 transition-transform duration-300">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-check text-primary text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold mb-3">提交成功</h3>
+                <p class="text-dark/70 mb-6">感谢您的回复，我们已收到您的信息</p>
+                <button id="closeModal" class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-full transition-all duration-300">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 出席选择逻辑
+            const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+            const guestCountContainer = document.getElementById('guestCountContainer');
+            
+            attendanceRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'attend') {
+                        guestCountContainer.classList.remove('hidden');
+                        guestCountContainer.classList.add('block', 'animate-fadeIn');
+                    } else {
+                        guestCountContainer.classList.remove('block', 'animate-fadeIn');
+                        guestCountContainer.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // 表单提交
+            const rsvpForm = document.getElementById('rsvpForm');
+            const successModal = document.getElementById('successModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            rsvpForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 显示成功弹窗
+                successModal.classList.remove('opacity-0', 'invisible');
+                successModal.classList.add('opacity-100', 'visible');
+                successModal.querySelector('div').classList.remove('scale-95');
+                successModal.querySelector('div').classList.add('scale-100');
+                
+                // 重置表单
+                rsvpForm.reset();
+                guestCountContainer.classList.add('hidden');
+                guestCountContainer.classList.remove('block', 'animate-fadeIn');
+            });
+            
+            closeModal.addEventListener('click', function() {
+                successModal.classList.remove('opacity-100', 'visible');
+                successModal.classList.add('opacity-0', 'invisible');
+                successModal.querySelector('div').classList.remove('scale-100');
+                successModal.querySelector('div').classList.add('scale-95');
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 添加渐入动画
+            const fadeElements = document.querySelectorAll('section > div > div.text-center');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                        entry.target.style.opacity = '1';
+                        fadeInObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transition = 'opacity 1s ease-out';
+                fadeInObserver.observe(element);
+            });
+        });
+        
+        // 定义动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 1s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
